@@ -8,7 +8,7 @@ int main()
 
     initgraph(&gd, &gm, "");
 
-    // Blue background
+    
     setbkcolor(BLUE);
     cleardevice();
 
