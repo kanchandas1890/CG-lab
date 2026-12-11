@@ -1,0 +1,55 @@
+# Experiment: Bresenham’s Line Drawing Algorithm
+
+## Aim
+To implement Bresenham’s Line Drawing Algorithm in C to draw a straight-line segment between two given endpoints.
+
+## Description
+Bresenham’s Line Drawing Algorithm is a scan-conversion algorithm used in computer graphics to draw a straight line by selecting the nearest pixels on a raster display.
+
+It uses an integer-based decision parameter to determine which pixel should be activated at each step. This makes the algorithm efficient because it avoids floating-point calculations.
+
+## Basic Concept
+- The algorithm moves along the X-axis in unit intervals.
+- At each step, it chooses between two possible pixels.
+- A decision parameter (`p`) determines which pixel is closer to the actual line.
+- The selected pixel is activated to draw the line.
+
+For example, from position `(2, 3)`, the algorithm chooses between `(3, 3)` and `(3, 4)` based on the value of the decision parameter.
+
+## Algorithm
+
+**Bresenham’s Line Drawing Algorithm**  
+*(For a line with slope between 0 and 1)*
+
+1. Input the two endpoints `(x0, y0)` and `(x1, y1)`.
+2. Calculate the differences:
+   - `dx = x1 - x0`
+   - `dy = y1 - y0`
+3. Calculate the initial decision parameter:
+
+   `p = 2 * dy - dx`
+
+4. Plot the starting point `(x0, y0)`.
+5. Repeat the following steps until the ending point is reached:
+   - If `p < 0`:
+     - Select the next pixel `(x + 1, y)`.
+     - Update `p = p + 2 * dy`.
+   - Otherwise:
+     - Select the next pixel `(x + 1, y + 1)`.
+     - Update `p = p + 2 * dy - 2 * dx`.
+6. Plot each selected pixel.
+7. Stop when the ending point is reached.
+
+## Applications
+- Drawing straight lines in computer graphics.
+- Raster displays and image processing.
+- Computer-aided design (CAD).
+- Graphics rendering systems.
+
+## Tools Used
+- **Language:** C
+- **Compiler:** Turbo C++ 3.00
+- **Graphics Library:** `graphics.h`
+
+## Result
+Bresenham’s Line Drawing Algorithm was implemented successfully to draw a straight-line segment between two given endpoints.
